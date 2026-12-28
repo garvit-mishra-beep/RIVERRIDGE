@@ -1,0 +1,17 @@
+/* RIVERRIDGE — Worker Enterprise Theme Variables */
+.theme-worker {
+  --bg-canvas: var(--color-slate-50);
+  --bg-surface: var(--color-white);
+  --bg-subtle: var(--color-slate-100);
+  --text-primary: var(--color-slate-900);
+  --text-muted: var(--color-slate-500);
+  --border-color: var(--color-slate-300);
+  --brand-primary: var(--color-burgundy-700);
+  --brand-accent: var(--color-burgundy-700);
+
+  /* Component specific */
+  --btn-radius: var(--radius-sm);
+  --card-radius: var(--radius-md);
+  --input-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+}

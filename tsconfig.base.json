@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@riverridge/design-system": ["packages/design-system/src/index.ts"],
+      "@riverridge/shared-types": ["packages/shared-types/src/index.ts"],
+      "@riverridge/validation": ["packages/validation/src/index.ts"],
+      "@riverridge/utilities": ["packages/utilities/src/index.ts"],
+      "@riverridge/configuration": ["packages/configuration/src/index.ts"]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+/* RIVERRIDGE Design System Combined Stylesheet */
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./themes/storefront.css";
+@import "./themes/worker.css";
+
+/* Zero Gradients Invariant Enforcement */
+*, *::before, *::after {
+  background-image: none !important;
+}
+
+/* Tabular figures for operational data */
+.tnum {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5% Quirky Handwritten Accent Font Style */
+.font-quirky {
+  font-family: "Georgia", "Baskerville", cursive, serif;
+  font-style: italic;
+  color: var(--color-burgundy-800);
+}
+
+/* WCAG 2.2 AA Accessible Focus Indicator */
+:focus-visible {
+  outline: 2px solid #7A1C30;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

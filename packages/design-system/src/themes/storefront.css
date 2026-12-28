@@ -1,0 +1,17 @@
+/* RIVERRIDGE — Storefront Theme Variables */
+.theme-storefront {
+  --bg-canvas: var(--color-ivory-200);
+  --bg-surface: var(--color-white);
+  --bg-subtle: var(--color-ivory-300);
+  --text-primary: var(--color-ink-900);
+  --text-muted: var(--color-ink-500);
+  --border-color: var(--color-ivory-400);
+  --brand-primary: var(--color-ink-900);
+  --brand-accent: var(--color-burgundy-700);
+
+  /* Component specific */
+  --btn-radius: var(--radius-none);
+  --card-radius: var(--radius-none);
+  --input-radius: var(--radius-none);
+  font-family: var(--font-sans);
+}

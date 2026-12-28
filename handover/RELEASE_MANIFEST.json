@@ -1,0 +1,47 @@
+{
+  "name": "RIVERRIDGE Menswear D2C Storefront & Manufacturing ERP",
+  "releaseVersion": "v1.0.0-demo",
+  "releaseDate": "2026-12-04",
+  "verdict": "TECHNICALLY COMPLETE — OWNER ACCEPTANCE PENDING",
+  "environment": {
+    "platform": "Native Microsoft Windows 11",
+    "node": "v26.13.1",
+    "pnpm": "12.23.0",
+    "postgresql": "19.x (127.0.0.1:5433)",
+    "nextjs": "16.4.6",
+    "react": "19.3.1",
+    "express": "5.3.0",
+    "prisma": "7.10.1"
+  },
+  "topology": {
+    "storefront": { "host": "0.0.0.0", "port": 3000, "exposure": "Host + Trusted Wi-Fi LAN" },
+    "workerPortal": { "host": "127.0.0.1", "port": 3001, "exposure": "Loopback Only" },
+    "expressApi": { "host": "127.0.0.1", "port": 5000, "exposure": "Loopback Only" },
+    "database": { "targetHost": "127.0.0.1", "port": 5433, "databases": ["riverridge_dev", "riverridge_test"] }
+  },
+  "verifiedMetrics": {
+    "databaseModels": 127,
+    "appliedMigrations": 12,
+    "checkConstraints": 78,
+    "expressEndpoints": 372,
+    "nextjsRoutes": 83,
+    "vitestFilesPassed": 52,
+    "vitestTestsPassed": 332,
+    "playwrightPassed": 237,
+    "playwrightSkipped": 5,
+    "playwrightFailed": 0,
+    "typescriptErrors": 0,
+    "eslintIssues": 0,
+    "prodAuditVulnerabilities": 0,
+    "curatedScreenshots": 28
+  },
+  "launchers": [
+    "START_RIVERRIDGE.cmd",
+    "STOP_RIVERRIDGE.cmd",
+    "RIVERRIDGE_STATUS.cmd",
+    "BUILD_RIVERRIDGE.cmd",
+    "BACKUP_RIVERRIDGE.cmd",
+    "RESET_DEMO_DATA.cmd"
+  ],
+  "pendingOwnerAcceptance": ["P19-AC-075", "P19-AC-076", "P19-AC-077"]
+}

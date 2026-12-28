@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RIVERRIDGE — Brand Owner Presentation Deck</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #EAE6DF; color: #1A1917; }
+  .slide {
+    width: 297mm; height: 210mm; padding: 18mm 22mm; background: #FAF8F4;
+    border-bottom: 1px solid #D4CEC3; position: relative; page-break-after: always;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E685F; border-bottom: 1px solid #DDD7CC; padding-bottom: 8px; margin-bottom: 22px; }
+  h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; line-height: 1.22; margin: 0 0 12px 0; color: #161513; max-width: 92%; }
+  .subtitle { font-size: 15px; color: #544F48; margin: 0 0 24px 0; border-left: 3px solid #1A1917; padding-left: 14px; line-height: 1.45; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  li { background: #FFFFFF; border: 1px solid #E2DDD3; padding: 14px 18px; font-size: 14.5px; line-height: 1.48; }
+  code { font-family: Consolas, monospace; background: #F1EDE5; padding: 2px 6px; font-size: 13px; border: 1px solid #DDD7CC; }
+  .footer { position: absolute; bottom: 12mm; left: 22mm; right: 22mm; font-size: 11px; color: #7C756C; border-top: 1px solid #E2DDD3; padding-top: 8px; }
+  @media screen {
+    body { padding: 24px 0; }
+    .slide { margin: 0 auto 28px auto; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  }
+</style>
+</head>
+<body>
+
+    <section class="slide">
+      <div class="meta">
+        <span>RIVERRIDGE · Brand Owner Executive Deck (v1.0.0-demo)</span>
+        <span>Slide 01 / 12</span>
+      </div>
+      <h1>Premium Menswear D2C Storefront Connected to End-to-End Manufacturing ERP</h1>
+      <p class="subtitle">Complete integrated prototype operating natively on Windows 11 with Wi-Fi mobile demonstration support.</p>
+      <ul>
+        <li>One unified database (<code>PostgreSQL 19</code>, 127 tables) connecting online shopping, retail fulfilment, wholesale, inventory, manufacturing, QC, and accounting.</li>
+        <li>Customer Storefront (Port 3000) accessible live on your smartphone over Wi-Fi; Internal Worker ERP (Port 3001) &amp; API (Port 5000) isolated to host loopback.</li>
+        <li>Populated with deterministic 24-month brand data: 60 garments, 960 SKUs, 3 warehouses, 2,000 retail orders, 250 wholesale orders, 150 production batches.</li>
+        <li>Ready for double-click Windows operation via START_RIVERRIDGE.cmd.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>01 · Business Challenge Solved</span>
+        <span>Slide 02 / 12</span>
+      </div>
+      <h1>Eliminating Disconnects Between E-Commerce, Warehouse Stock &amp; Factory Floor</h1>
+      <p class="subtitle">Traditional D2C brands lose margin across manual spreadsheets, channel overselling, and blind WIP.</p>
+      <ul>
+        <li>Problem: Website stock lags behind wholesale bulk dispatches -&gt; oversold shirts and angry cancellations.</li>
+        <li>Solution: Hybrid 3-Pool Inventory (<code>ONLINE</code>, <code>WHOLESALE</code>, <code>RESERVED_BUFFER</code>) enforces <code>available &gt;= 0</code> with pessimistic DB locks.</li>
+        <li>Problem: Procurement and stitching operate outside accounting -&gt; unknown garment unit cost and margin leaks.</li>
+        <li>Solution: Versioned BOM costing + 6-stage MES tracking + automatic FIFO cost layers and double-entry journals.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>02 · Customer Storefront Experience (Port 3000)</span>
+        <span>Slide 03 / 12</span>
+      </div>
+      <h1>Editorial Quiet Luxury Commerce Engineered for Mobile &amp; Desktop</h1>
+      <p class="subtitle">Zero generic AI gradients — refined serif editorial aesthetic with sub-second interactive navigation.</p>
+      <ul>
+        <li>60 bespoke menswear styles across Shirts (20), Trousers (20), and T-Shirts (20) organized into 10 seasonal collections.</li>
+        <li>Real-time size availability (<code>IN_STOCK</code>, <code>LOW_STOCK</code>, <code>OUT_OF_STOCK</code>), debounced predictive search, saved wishlist, and fit guides.</li>
+        <li>Persistent cart merge on sign-in, multi-coupon support (<code>AUTUMN20</code>, <code>CHELSEA15</code>, <code>BESPOKE25</code>), GST &amp; shipping quote calculation.</li>
+        <li>Self-service customer portal (<code>arjun.sharma@example.com</code>): live order tracking timeline, invoices, cancellations, and photo-evidenced returns/exchanges.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>03 · Mobile Wi-Fi LAN Demonstration</span>
+        <span>Slide 04 / 12</span>
+      </div>
+      <h1>Zero-Friction Smartphone Shopping Experience Right in the Meeting Room</h1>
+      <p class="subtitle">Launch START_RIVERRIDGE.cmd -&gt; Scan Terminal or Browser QR -&gt; Checkout on Your Phone in 15 Seconds.</p>
+      <ul>
+        <li>Host laptop auto-detects active physical Wi-Fi adapter (excluding VPN/WSL adapters) and generates an offline SVG + terminal QR code.</li>
+        <li>Compiled Next.js Storefront serves customers over local HTTP cleanly without browser cookie drops (<code>COOKIE_SECURE=false</code>, <code>HttpOnly</code> preserved).</li>
+        <li>Order placed on your phone ingests immediately into the Worker Fulfilment Queue on your laptop.</li>
+        <li>Phones on the same Wi-Fi cannot reach Worker Portal (3001) or Express API (5000) — enforced at socket &amp; BFF proxy layers.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>04 · Hybrid 3-Pool Inventory &amp; Fulfilment</span>
+        <span>Slide 05 / 12</span>
+      </div>
+      <h1>Multi-Warehouse Stock Accuracy Without Overselling</h1>
+      <p class="subtitle">8,640 stock positions spanning Bengaluru Central (`WH-BLR-01`), Mumbai (`WH-MUM-02`), and Delhi NCR (`WH-DEL-03`).</p>
+      <ul>
+        <li>Channel Segregation: D2C online orders draw only from <code>ONLINE</code>; B2B bulk buyers draw from <code>WHOLESALE</code>; <code>RESERVED_BUFFER</code> shields contingency stock.</li>
+        <li>Commit vs Dispatch Integrity: Checkout reserves/commits allocation (<code>Available</code> drops); physical <code>saleableOnHand</code> deducts once upon <code>dispatch</code>.</li>
+        <li>Inter-warehouse transfers, blind cycle counts, variance approvals, and quarantine holds write immutable stock ledger movements.</li>
+        <li>Zero negative inventory rows enforced by both application transactions and 78 SQL CHECK constraints.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>05 · Procurement, Engineering BOM &amp; Production Planning</span>
+        <span>Slide 06 / 12</span>
+      </div>
+      <h1>From Fabric Rolls to Capacity-Checked Factory Work Orders</h1>
+      <p class="subtitle">300 raw material batches, 1,200 tracked fabric rolls, 180 versioned BOMs, and automated MRP.</p>
+      <ul>
+        <li>Suppliers &amp; Raw Materials: 40 suppliers, dye-lot consistency tracking, 200 POs, GRN quality checks, invoices &amp; payables.</li>
+        <li>Engineering Workbench: Multi-version BOM components, size-variant consumption overrides, ECR workflows, and 6-stage routings.</li>
+        <li>MRP Planning Engine: Nets retail + wholesale demand against available finished goods &amp; incoming WIP across 60 machines.</li>
+        <li>Automatic material shortage calculation and batch scheduling across factory shifts.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>06 · Manufacturing Execution (MES) &amp; 4-Stage Quality Control</span>
+        <span>Slide 07 / 12</span>
+      </div>
+      <h1>Full Shopfloor Traceability Across 6 Production Stages</h1>
+      <p class="subtitle">Cutting -&gt; Stitching -&gt; Finishing -&gt; Quality Inspection -&gt; Packaging -&gt; Finished Goods Receipt.</p>
+      <ul>
+        <li>150 manufacturing batches (<code>BATCH-0001..0015</code> active WIP) across 900 stage work orders and bundle traceability.</li>
+        <li>Strict quantity conservation: accepted output + defective rework + waste equals bundle quantity at every handoff.</li>
+        <li>4-Stage Quality Inspections (<code>EMP-004</code> Vikram Singh): Grade A garments release to saleable stock; defects route to rework or quarantine.</li>
+        <li>Actual direct material, labor, machine, and factory overhead costs aggregate automatically per batch.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>07 · Finance, FIFO Valuation &amp; Executive Analytics</span>
+        <span>Slide 08 / 12</span>
+      </div>
+      <h1>Real-Time Gross Margin, P&amp;L &amp; Double-Entry Accounting Governance</h1>
+      <p class="subtitle">₹130.87 Cr simulated Finished Goods valuation &amp; ₹14.94 Cr combined retail + wholesale revenue in 24-month baseline.</p>
+      <ul>
+        <li>Double-entry journal engine with period close locks and compensating reversal entries (zero destructive ledger edits).</li>
+        <li>FIFO Inventory Cost Layers value every shirt, trouser, and t-shirt accurately as finished goods arrive from factory floor.</li>
+        <li>Executive Analytics (<code>EMP-001</code> Meera Patel): Channel mix, collection profitability, defect rate trends, supplier lead times.</li>
+        <li>CSV financial &amp; audit log exports ready for accounting review.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>08 · Role-Based Access Control (RBAC) &amp; Security Hardening</span>
+        <span>Slide 09 / 12</span>
+      </div>
+      <h1>Separated Customer vs Internal Employee Identity &amp; Audit Trail</h1>
+      <p class="subtitle">Argon2id hashing (`64 MiB`), audience-bound HMAC CSRF tokens, and BFF deny-by-default allowlists.</p>
+      <ul>
+        <li>Owner (<code>EMP-001</code> Meera Patel): Full 73-permission governance across ERP, Finance &amp; Admin.</li>
+        <li>Production Manager (<code>EMP-002</code> Rajesh Varma): Engineering, Planning &amp; MES (23 perms); Finance &amp; Admin cleanly blocked (HTTP 403).</li>
+        <li>Inventory Manager (<code>EMP-003</code> Anita Desai) &amp; QC Inspector (<code>EMP-004</code> Vikram Singh): Strict domain-scoped authorizations.</li>
+        <li>Every login, permission denial, price/stock change, dispatch, and financial post writes to immutable <code>audit_logs</code>.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>09 · Local Operations, Backups &amp; Reset Safety</span>
+        <span>Slide 10 / 12</span>
+      </div>
+      <h1>Double-Click Windows Control Without Technical Overhead</h1>
+      <p class="subtitle">Six self-contained `.cmd` launchers handle startup, status checks, builds, backups, and safe resets.</p>
+      <ul>
+        <li>START_RIVERRIDGE.cmd boots Express API (<code>1.25 s</code>) + Storefront &amp; Worker (<code>1.43 s</code>), verifies migrations, and displays mobile QR.</li>
+        <li>BACKUP_RIVERRIDGE.cmd captures compressed PostgreSQL <code>pg_dump -Fc</code> + <code>storage/</code> media ZIP + SHA-256 verification manifest.</li>
+        <li>RESET_DEMO_DATA.cmd requires typed <code>YES_RESET_DEMO</code> confirmation and takes an automatic pre-reset backup first.</li>
+        <li>STOP_RIVERRIDGE.cmd terminates only launcher-tracked PIDs cleanly while leaving PostgreSQL 19 untouched.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>10 · Verified Quality &amp; Performance Evidence</span>
+        <span>Slide 11 / 12</span>
+      </div>
+      <h1>Engineering Rigor Proven Across 372 Endpoints &amp; 83 Routes</h1>
+      <p class="subtitle">Complete automated quality verification executed natively on Windows.</p>
+      <ul>
+        <li>Database Audit: 127 PostgreSQL tables, 12 migrations, 78 CHECK constraints — 0 discrepancies (<code>pnpm db:audit</code>).</li>
+        <li>API &amp; Performance: 372/372 unique Express endpoints verified; 166.8 req/s @ 25 concurrent users (224 ms p95, 0 errors).</li>
+        <li>Security &amp; Business Suites: 40/40 security suite assertions pass; full end-to-end checkout-to-dispatch rehearsal verified.</li>
+        <li>Zero TypeScript errors, zero ESLint errors/warnings, zero production dependency vulnerabilities (<code>pnpm audit --prod</code>).</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+
+    <section class="slide">
+      <div class="meta">
+        <span>11 · Live Demonstration Roadmap &amp; Acceptance Decision</span>
+        <span>Slide 12 / 12</span>
+      </div>
+      <h1>Ready for Interactive Owner Walkthrough &amp; Sign-Off</h1>
+      <p class="subtitle">Follow the 15-minute live flow on laptop + smartphone to validate business &amp; visual alignment.</p>
+      <ul>
+        <li>Step 1: Double-click <code>START_RIVERRIDGE.cmd</code> and scan the Storefront QR from your mobile phone.</li>
+        <li>Step 2: Browse curated menswear catalogue on mobile and submit a simulated UPI order (<code>arjun.sharma@example.com</code>).</li>
+        <li>Step 3: Pick, pack, and dispatch that live order on laptop Worker Portal (<code>EMP-001</code>) -&gt; verify tracking updates on mobile.</li>
+        <li>Step 4: Inspect BOMs/MES (<code>EMP-002</code>), Inventory Pools (<code>EMP-003</code>), Finance &amp; Analytics (<code>EMP-001</code>), and provide P19-AC-075..077 acceptance feedback.</li>
+      </ul>
+      <div class="footer">RIVERRIDGE Menswear D2C &amp; Manufacturing ERP · Local Demonstration Release v1.0.0-demo</div>
+    </section>
+</body>
+</html>

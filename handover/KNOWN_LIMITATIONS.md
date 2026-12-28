@@ -1,0 +1,7 @@
+# RIVERRIDGE — Known Limitations & Scope Boundaries
+
+1. **Simulated Financial & Logistics Gateways:** UPI/Card/COD payments, courier tracking milestones, and notifications are simulated locally; zero external charges or live SMS/email dispatches occur.
+2. **Native Local Windows Scope:** Designed for standalone Windows demonstration (`Node v26.13.1`, `pnpm 12.23.0`, `PostgreSQL 19` on `5433`). Public cloud deployment and container orchestration are out of scope.
+3. **HTTP Cookie Configuration (`COOKIE_SECURE="false"`):** Disabled by default so mobile browsers accessing `http://<LAN-IP>:3000` over local Wi-Fi retain `HttpOnly` session and CSRF cookies. Switch to `"true"` behind local HTTPS termination.
+4. **PostgreSQL OS Socket Listener & Windows Firewall:** Express API (`127.0.0.1:5000`) and Worker Portal (`127.0.0.1:3001`) enforce strict loopback socket binding. Native Windows PostgreSQL 19 defaults to OS socket `0.0.0.0:5433` unless `listen_addresses = 'localhost'` is edited in `postgresql.conf`; desktop Firewall inbound TCP `3000` rule may be required once for external phones on Wi-Fi.
+5. **External Physical Phone & Owner Visual Sign-Off Pending:** Local HTTP LAN access (`192.168.29.189:3000`) and socket isolation (`3001`/`5000` refused) are verified from the host interface; final walkthrough on an external physical mobile device and subjective owner approval (`P19-AC-075`–`077`) remain pending.

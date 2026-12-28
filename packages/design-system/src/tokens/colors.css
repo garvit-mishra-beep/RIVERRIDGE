@@ -1,0 +1,74 @@
+/* RIVERRIDGE — Primitive and Semantic Color Tokens */
+:root {
+  /* Brand Core Palette */
+  --color-burgundy-900: #54111F;
+  --color-burgundy-800: #631425;
+  --color-burgundy-700: #7A1C30; /* Canonical Deep Burgundy */
+  --color-burgundy-600: #900C19;
+  --color-burgundy-100: #F7EAEF;
+
+  --color-ink-950: #0E0D0C;
+  --color-ink-900: #141414; /* Canonical Ink Black */
+  --color-ink-800: #1A1918;
+  --color-ink-700: #2B2A28;
+  --color-ink-500: #6B6862;
+  --color-ink-300: #A8A59E;
+
+  --color-ivory-100: #FBF9F5;
+  --color-ivory-200: #F5F2ED; /* Canonical Warm Ivory */
+  --color-ivory-300: #EFE9DF; /* Raw Silk */
+  --color-ivory-400: #E5E0D8; /* Hairline Border */
+
+  --color-stone-500: #C8BBA9; /* Architectural Stone */
+  --color-stone-300: #E4DEC8;
+
+  /* Worker Workspace Palette */
+  --color-slate-900: #0F172A;
+  --color-slate-800: #1E293B;
+  --color-slate-700: #334155;
+  --color-slate-500: #64748B;
+  --color-slate-300: #CBD5E1;
+  --color-slate-100: #F1F5F9;
+  --color-slate-50:  #F8FAFC; /* Worker Canvas */
+
+  --color-sidebar-dark:   #1A1A1A; /* Worker Dark Slate Nav */
+  --color-sidebar-border: #2A2A2A;
+  --color-sidebar-text:   #E5E5E5;
+  --color-sidebar-muted:  #9E9E9E;
+
+  --color-white: #FFFFFF;
+
+  /* Functional Semantic Statuses */
+  --color-status-success-text:   #2D5A27;
+  --color-status-success-bg:     #EBF2EA;
+  --color-status-success-border: #B7D9B4;
+
+  --color-status-warning-text:   #9A6700;
+  --color-status-warning-bg:     #FFF8E6;
+  --color-status-warning-border: #F3D89E;
+
+  --color-status-error-text:     #A61B1B;
+  --color-status-error-bg:       #FDF0F0;
+  --color-status-error-border:   #F5B8B8;
+
+  --color-status-info-text:      #2B4C6F;
+  --color-status-info-bg:        #EEF3F8;
+  --color-status-info-border:    #BED2E8;
+
+  --color-status-draft-text:     #555555;
+  --color-status-draft-bg:       #F0EFEB;
+  --color-status-draft-border:   #D8D6D0;
+
+  /* Inventory Pool Colors */
+  --color-pool-online-text:    #54111F;
+  --color-pool-online-bg:      #F7EAEF;
+  --color-pool-online-border:  #E8BFCE;
+
+  --color-pool-wholesale-text: #4C1D95;
+  --color-pool-wholesale-bg:   #F5F3FF;
+  --color-pool-wholesale-border:#DDD6FE;
+
+  --color-pool-shared-text:    #0F766E;
+  --color-pool-shared-bg:      #F0FDFA;
+  --color-pool-shared-border:  #99F6E4;
+}

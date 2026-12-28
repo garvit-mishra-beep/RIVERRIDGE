@@ -1,0 +1,99 @@
+name: RIVERRIDGE CI Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Static, Database, Tests & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: riverridge_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql://postgres:ci_test_password@127.0.0.1:5433/riverridge_test?schema=public
+      TEST_DATABASE_URL: postgresql://postgres:ci_test_password@127.0.0.1:5433/riverridge_test?schema=public
+      CUSTOMER_SESSION_SECRET: ci_customer_session_secret_placeholder_min_32_chars_01
+      WORKER_SESSION_SECRET: ci_worker_session_secret_placeholder_min_32_chars_02
+      CSRF_SECRET: ci_csrf_secret_placeholder_min_32_chars_value_03
+      INTERNAL_API_SECRET: ci_internal_api_secret_placeholder_min_32_chars_04
+      COOKIE_SECURE: 'false'
+      DEMO_OWNER_PASSWORD: ci_test_only_owner_fixture_2026
+      DEMO_MANAGER_PASSWORD: ci_test_only_manager_fixture_2026
+      DEMO_INVENTORY_PASSWORD: ci_test_only_inventory_fixture_2026
+      DEMO_QC_PASSWORD: ci_test_only_qc_fixture_2026
+      DEMO_CUSTOMER_PASSWORD: ci_test_only_customer_fixture_2026
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @riverridge/api exec prisma generate
+
+      - name: Typecheck workspace
+        run: pnpm typecheck
+
+      - name: Lint workspace
+        run: pnpm lint
+
+      - name: Production dependency vulnerability audit
+        run: pnpm audit --prod
+
+      - name: Apply migrations and seed isolated test database
+        run: |
+          pnpm --filter @riverridge/api exec prisma migrate deploy
+          pnpm db:seed
+          pnpm --filter @riverridge/api exec tsx src/scripts/sync-role-permissions.ts
+
+      - name: Run database integrity audit
+        run: pnpm db:audit
+
+      - name: Run Vitest unit, security, database & integration suites
+        run: pnpm test
+
+      - name: Build API, Storefront & Worker Portal
+        env:
+          NODE_ENV: production
+        run: |
+          pnpm --filter @riverridge/api build
+          pnpm --filter @riverridge/storefront build
+          pnpm --filter @riverridge/worker-portal build

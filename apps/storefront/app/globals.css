@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "../../../packages/design-system/src/styles.css";
+
+@source "../../../packages/design-system/src";
+
+@theme {
+  --color-ecru: #F7F4EE;
+  --color-charcoal: #1A1918;
+  --color-raw-silk: #EFE9DF;
+  --color-ochre: #C28B38;
+  --color-paper-border: #E4DEC8;
+  --color-muted-slate: #6B6862;
+  --color-burgundy: #7A1C30;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --bg-color: #F5F2ED;
+  --text-primary: #141414;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
