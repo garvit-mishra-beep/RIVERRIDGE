@@ -42,11 +42,11 @@ jobs:
       CSRF_SECRET: ci_csrf_secret_placeholder_min_32_chars_value_03
       INTERNAL_API_SECRET: ci_internal_api_secret_placeholder_min_32_chars_04
       COOKIE_SECURE: 'false'
-      DEMO_OWNER_PASSWORD: ci_test_only_owner_fixture_2026
-      DEMO_MANAGER_PASSWORD: ci_test_only_manager_fixture_2026
-      DEMO_INVENTORY_PASSWORD: ci_test_only_inventory_fixture_2026
-      DEMO_QC_PASSWORD: ci_test_only_qc_fixture_2026
-      DEMO_CUSTOMER_PASSWORD: ci_test_only_customer_fixture_2026
+      DEMO_OWNER_PASSWORD: CiTestOnly#Owner2026!
+      DEMO_MANAGER_PASSWORD: CiTestOnly#Manager2026!
+      DEMO_INVENTORY_PASSWORD: CiTestOnly#Inv2026!
+      DEMO_QC_PASSWORD: CiTestOnly#Qc2026!
+      DEMO_CUSTOMER_PASSWORD: CiTestOnly#Cust2026!
 
     steps:
       - name: Checkout repository
