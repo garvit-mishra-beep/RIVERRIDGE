@@ -160,11 +160,12 @@ export function validateWorkerOrigin(
   const normalizedOrigin =
     `${originUrl.protocol}//${originUrl.host}`.toLowerCase();
   const isLoopback = isLoopbackHostname(originUrl.hostname);
-  const isExplicitLoopback =
-    isLoopback && allowedOrigins.includes(normalizedOrigin);
+  const isExplicitPublic =
+    process.env.ALLOW_PUBLIC_WORKER_ORIGIN === "true" &&
+    allowedOrigins.includes(normalizedOrigin);
 
   return {
-    allowed: isLoopback || isExplicitLoopback,
+    allowed: isLoopback || isExplicitPublic,
     normalizedOrigin,
   };
 }

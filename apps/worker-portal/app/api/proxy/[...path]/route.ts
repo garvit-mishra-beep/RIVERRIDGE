@@ -999,6 +999,11 @@ async function proxyHandler(
     forwardHeaders.set("Content-Type", contentType);
   }
 
+  const internalApiSecret = process.env.INTERNAL_API_SECRET;
+  if (internalApiSecret) {
+    forwardHeaders.set("x-internal-api-secret", internalApiSecret);
+  }
+
   const clientProvidedCsrf = req.headers.get("x-csrf-token");
   const csrfCookie = req.cookies.get("rr_csrf_token")?.value;
   const activeCsrf = clientProvidedCsrf || csrfCookie;

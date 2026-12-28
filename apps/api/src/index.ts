@@ -7,7 +7,7 @@ import { PORTS, HOSTS } from '@riverridge/configuration';
 
 const app = createApp();
 const port = Number(process.env.PORT) || Number(process.env.API_PORT) || PORTS.API;
-const host = HOSTS.LOOPBACK; // Strictly 127.0.0.1 loopback
+const host = process.env.HOST || HOSTS.LOOPBACK; // Strictly 127.0.0.1 loopback by default
 
 app.listen(port, host, () => {
   logger.info({
