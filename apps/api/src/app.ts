@@ -114,14 +114,24 @@ export function createApp(): Express {
   app.use(requestLogger);
 
   // 5. Host Header Validation & DNS Rebinding Guard
+  const explicitAllowedHosts = new Set(
+    (process.env.ALLOWED_HOSTS || "")
+      .split(",")
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean),
+  );
   app.use((req: Request, res: Response, next) => {
-    const hostHeader = (req.headers.host || "").split(":")[0].toLowerCase();
+    const rawHostHeader = (req.headers.host || "").trim().toLowerCase();
+    const hostHeader = rawHostHeader.startsWith("[")
+      ? rawHostHeader.slice(1, rawHostHeader.indexOf("]"))
+      : rawHostHeader.split(":")[0];
     const isLoopbackHost =
       hostHeader === "localhost" ||
       hostHeader === "127.0.0.1" ||
       hostHeader === "::1" ||
       hostHeader === "";
-    if (!isLoopbackHost) {
+    const isExplicitAllowedHost = explicitAllowedHosts.has(hostHeader);
+    if (!isLoopbackHost && !isExplicitAllowedHost) {
       logger.warn({
         event: "SECURITY_DNS_REBINDING_BLOCKED",
         attemptedHost: req.headers.host,
